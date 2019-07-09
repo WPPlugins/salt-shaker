@@ -1,9 +1,9 @@
 === Salt Shaker ===
-Contributors: nagdy
+Contributors: nagdy, ahmedgeek
 Tags: security, salts, salt keys, security keys, authentication keys, login, cookies, wp config
-Requires at least: 3.0
-Tested up to: 4.9
-Stable tag: 1.2
+Requires at least: 4.0
+Tested up to: 5.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,12 @@ Post detailed information about the issue in the [support forum](http://wordpres
 1. Plugin Settings.
 
 == Changelog ==
+= 1.2.1 =
+* Tested with the upcoming WordPress 5.0
+* #11 - Added more interval times, quarterly and bianually.
+* Fixed an issue with wp-config being in outside the root directory.
+* Fixed a bug when updating the cron, now the old cron job is deleted.
+
 = 1.2 =
 * Tested with the upcoming WordPress 4.9
 * #9 - Change salts if wp-config.php is moved one directory higher than the document root
