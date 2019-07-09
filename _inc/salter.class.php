@@ -13,6 +13,7 @@ class Salter extends SalterCore
         add_action('wp_ajax_save_salt_schd', array(&$this, 'wp_ajax_save_salt_schd'));
         add_action('salt_shaker_change_salts', array(&$this, 'shuffleSalts'));
         add_filter('cron_schedules', array($this, 'cron_time_intervals'));  //Adjusting WP Cron
+        add_action( 'admin_notices',array($this,'salt_shaker_warning' ));
 
     }
 
@@ -114,5 +115,36 @@ class Salter extends SalterCore
             'display' => __('Every 6 Months')
         );
         return $schedules;
+    }
+
+
+    /**
+     * A warning message to be shown if the file that contains the salts isn't writable
+     *
+     * @since 1.2.2
+     */
+    public function salt_shaker_warning()
+    {
+
+        $config_file = SalterCore::config_file_path();
+        if (!$config_file && current_user_can('administrator')) {
+            ?>
+            <div class="notice notice-error is-dismissible">
+                <p><?php
+                    $url = esc_url(admin_url('/tools.php?page=salt_shaker'));
+                    $link = sprintf(wp_kses(__('Salt Shaker is not working due to a configuration error. Please visit <a href="%s">the settings page</a> to resolve this error.', 'salt-shaker'),
+                        array(
+                            'a' => array(
+                                'href' => array()
+                            )
+                        )
+                    ),
+                        esc_url($url));
+                    echo $link;
+                    ?>
+                </p>
+            </div>
+            <?php
+        }
     }
 }
